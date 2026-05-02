@@ -1,0 +1,23 @@
+services:
+  opencode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sthali-opencode:latest
+    env_file:
+      - .env
+    environment:
+      GIT_REPO_URL: ${GIT_REPO_URL}
+      GIT_BRANCH: ${GIT_BRANCH}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL}
+      GIT_USER_NAME: ${GIT_USER_NAME}
+      OPENCODE_HOST: ${OPENCODE_HOST}
+      OPENCODE_PORT: ${OPENCODE_PORT}
+      OPENCODE_SERVER_USERNAME: ${OPENCODE_SERVER_USERNAME}
+      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
+  cloudflared:
+    image: cloudflare/cloudflared:1826-d2a87e9b9345
+    command: tunnel --no-autoupdate run --token ${CF_CLOUDFLARED_TUNNEL_TOKEN}
+    depends_on:
+      - opencode
+    network_mode: service:opencode
