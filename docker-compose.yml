@@ -17,7 +17,9 @@ services:
       OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
   cloudflared:
     image: cloudflare/cloudflared:1826-d2a87e9b9345
-    command: tunnel --no-autoupdate run --token ${CF_CLOUDFLARED_TUNNEL_TOKEN}
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run --token ${CF_CLOUDFLARED_TUNNEL_TOKEN:?CF_CLOUDFLARED_TUNNEL_TOKEN is required}
     depends_on:
       - opencode
     network_mode: service:opencode
